@@ -1,6 +1,6 @@
 [package]
 name = "zerpto-core"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 publish = false
 description = "What every Zerpto service shares: HTTP contract, validation, events, storage; optional clients for the IAM and relay services."
