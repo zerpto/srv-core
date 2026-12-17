@@ -118,10 +118,19 @@ Services put `validator` rules on request structs and take
 
 ## Releasing
 
-1. Update `CHANGELOG.md` and `version` in `Cargo.toml`.
-2. Tag: `git tag vX.Y.Z && git push --tags`.
-3. In each service: bump `tag = "vX.Y.Z"` in `[workspace.dependencies]`, then
+1. Update `CHANGELOG.md` (the `(unreleased)` heading becomes the version).
+2. GitHub, Actions, **Set Version**, Run workflow, with the version (`0.2.0`, or `0.2.0-rc.1` for a
+   pre-release). It writes the version into `Cargo.toml` and `Cargo.lock` with `scripts/version.py`
+   and opens the pull request `release/vX.Y.Z`.
+3. Merge that pull request (its checks run first). **Tag Version** then pushes the tag `vX.Y.Z` and
+   creates a draft GitHub release with generated notes. Publish the draft. There is no image to
+   build: services take the crate by the tag.
+4. In each service: bump `tag = "vX.Y.Z"` in `[workspace.dependencies]`, then
    run its checks.
+
+`python3 scripts/version.py` prints the version and `check` fails when `Cargo.toml` and `Cargo.lock`
+disagree. These are the same workflows as in the services (`version.yaml`, `tag.yaml`), without the
+image build. Never tag by hand.
 
 ## Before you call a change done
 
