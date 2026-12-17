@@ -1,6 +1,26 @@
 # Changelog
 
-## 0.1.0
+## 0.2.0 (unreleased)
+
+**Breaking**
+
+- `relay`: `RelayMessage` has two new optional fields, `id` and
+  `source_service`, and derives `Default`. Code that builds it with a struct
+  literal must add them or end with `..Default::default()`.
+- `relay`: `RelayMessage::send` returns the message's id (`Result<Uuid>`
+  instead of `Result<()>`). `send(..).await?;` still compiles.
+
+**Added**
+
+- `relay`: `send` sets `id` to a new `UUIDv7` when unset and `source_service`
+  from `settings.service`. The relay service records the message under that
+  id, sends a repeated id only once, and reports its status on
+  `zerpto.relay.message.updated`.
+
+The job on the wire stays compatible both ways: both fields are left out when
+unset, and a job without them still parses. Old senders keep working with a new
+relay service.
+
 
 First release: what every Zerpto service shares, on Loco 1.3 with Postgres.
 
